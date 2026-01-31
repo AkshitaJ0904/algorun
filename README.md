@@ -1,20 +1,11 @@
-<img width="1297" height="839" alt="Screenshot 2026-01-31 at 7 50 49 PM" src="https://github.com/user-attachments/assets/d6ba7998-0f2a-43bc-83f7-f43a6c6663c5" /><img width="1291" height="830" alt="Screenshot 2026-01-31 at 7 49 53 PM" src="https://github.com/user-attachments/assets/6da2974d-1407-4754-ab0c-88ec5015dc73" />Got you.
-Let’s craft a **fresh, creative, modern, portfolio-ready GitHub README** that:
 
-✨ **Doesn’t sound like you hate LeetCode**
-✨ **Highlights your creativity + tech blend**
-✨ **Positions AlgoRun as an innovation project**
-✨ **Shows your intention, inspiration & uniqueness**
-✨ **Is perfect for recruiters + engineers**
-✨ **Includes recommended screenshot placement with image_groups**
+**"Live: https://algorun.onrender.com"**
 
-Below is your **final polished README**, with natural storytelling + strong technical clarity.
+<img width="1227" height="827" alt="Screenshot 2026-01-31 at 7 54 56 PM" src="https://github.com/user-attachments/assets/81140180-5dcf-4f6b-bff1-f5c4b69ef495" />
 
----
 
 # ⭐ **ALGORUN — A Modern, Interactive, Multi-Language Code Runner & Problem Judge**
-
-![Uploading Screenshot 2026-01-31 at 7.52.39 PM.png…]()
+<img width="1113" height="830" alt="Screenshot 2026-01-31 at 7 55 47 PM" src="https://github.com/user-attachments/assets/334d048b-cab9-4021-abe0-3d9fcc43d1f9" />
 
 <img width="1357" height="826" alt="Screenshot 2026-01-31 at 7 52 17 PM" src="https://github.com/user-attachments/assets/6eae8660-c643-43a2-9ede-aeb5a2cf7679" />
 
@@ -241,12 +232,3 @@ AlgoRun picks it up instantly — no rebuild needed.
 
 Give it a ⭐ on GitHub — it encourages me to keep building cool, creative things.
 
----
-
-If you'd like, I can:
-✔ format this into a **copy-paste-ready README.md**
-✔ add **repo badges (Go, Docker, Render, MIT License, etc.)**
-✔ generate a **project banner**
-✔ write a **professional LinkedIn post to announce AlgoRun**
-
-Just say the word!
