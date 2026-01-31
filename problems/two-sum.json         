@@ -1,0 +1,28 @@
+{
+  "id": "two-sum",
+  "title": "Two Sum",
+  "description": "Given an array of integers `nums` and an integer `target`, return indices of the two numbers such that they add up to `target`.\n\nYou may assume that each input would have exactly one solution, and you may not use the same element twice.\n\nYou can return the answer in any order.",
+  "constraints": "- 2 <= nums.length <= 10^4\n- -10^9 <= nums[i] <= 10^9\n- -10^9 <= target <= 10^9\n- Only one valid answer exists.",
+  "input_format": "The first line contains an array of integers in the format [num1,num2,...]\nThe second line contains a single integer representing the target.",
+  "output_format": "Return an array of two integers [index1, index2] where index1 < index2.",
+  "samples": [
+    {
+      "input": "[2,7,11,15]\n9",
+      "output": "[0,1]"
+    },
+    {
+      "input": "[3,2,4]\n6",
+      "output": "[1,2]"
+    },
+    {
+      "input": "[3,3]\n6",
+      "output": "[0,1]"
+    }
+  ],
+  "generator_config": {
+    "min_n": 2,
+    "max_n": 1000,
+    "min_value": -1000000000,
+    "max_value": 1000000000
+  }
+}

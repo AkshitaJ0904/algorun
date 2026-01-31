@@ -1,0 +1,24 @@
+{
+  "id": "binary-search",
+  "title": "Binary Search",
+  "description": "Given an array of integers nums which is sorted in ascending order, and an integer target, write a function to search target in nums.\n\nIf target exists, then return its index. Otherwise, return -1.\n\nYou must write an algorithm with O(log n) runtime complexity.",
+  "constraints": "1 <= nums.length <= 10^4\n-10^4 < nums[i], target < 10^4\nAll integers in nums are unique\nnums is sorted in ascending order",
+  "input_format": "Two lines:\nFirst line: sorted array nums\nSecond line: target integer",
+  "output_format": "Index of target, or -1 if not found",
+  "samples": [
+    {
+      "input": "[-1,0,3,5,9,12]\n9",
+      "output": "4"
+    },
+    {
+      "input": "[-1,0,3,5,9,12]\n2",
+      "output": "-1"
+    }
+  ],
+  "generator_config": {
+    "min_n": 1,
+    "max_n": 100,
+    "min_value": -1000,
+    "max_value": 1000
+  }
+}

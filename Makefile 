@@ -1,0 +1,104 @@
+.PHONY: build run test clean docker-build docker-run help
+
+# Variables
+BINARY_SERVER=bin/server
+BINARY_CLI=bin/cli
+GO=go
+DOCKER_IMAGE=algorun:latest
+
+# Default target
+all: build
+
+## build: Build all binaries
+build:
+	@echo "🔨 Building server..."
+	@mkdir -p bin
+	$(GO) build -o $(BINARY_SERVER) ./cmd/server
+	@echo "🔨 Building CLI..."
+	$(GO) build -o $(BINARY_CLI) ./cmd/cli
+	@echo "✅ Build complete!"
+
+## run: Run the server locally
+run: build
+	@echo "🚀 Starting AlgoRun server..."
+	./$(BINARY_SERVER)
+
+## test: Run all tests
+test:
+	@echo "🧪 Running tests..."
+	$(GO) test -v ./...
+
+## test-coverage: Run tests with coverage
+test-coverage:
+	@echo "🧪 Running tests with coverage..."
+	$(GO) test -cover ./...
+
+## clean: Clean build artifacts
+clean:
+	@echo "🧹 Cleaning..."
+	@rm -rf bin/
+	@rm -f algorun-*.tmp
+	@echo "✅ Clean complete!"
+
+## docker-build: Build Docker image
+docker-build:
+	@echo "🐳 Building Docker image..."
+	docker build -t $(DOCKER_IMAGE) .
+	@echo "✅ Docker image built!"
+
+## docker-run: Run with Docker Compose
+docker-run:
+	@echo "🐳 Starting with Docker Compose..."
+	docker-compose up --build
+
+## docker-stop: Stop Docker containers
+docker-stop:
+	@echo "🛑 Stopping Docker containers..."
+	docker-compose down
+
+## fmt: Format Go code
+fmt:
+	@echo "💅 Formatting code..."
+	$(GO) fmt ./...
+
+## lint: Run linter
+lint:
+	@echo "🔍 Running linter..."
+	golangci-lint run
+
+## install-deps: Install development dependencies
+install-deps:
+	@echo "📦 Installing dependencies..."
+	$(GO) mod download
+	$(GO) install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+
+## cli-generate: Generate testcases using CLI
+cli-generate: build
+	@echo "🧪 Generating testcases..."
+	./$(BINARY_CLI) generate two-sum
+
+## cli-list: List all problems using CLI
+cli-list: build
+	@echo "📚 Listing problems..."
+	./$(BINARY_CLI) list
+
+## cli-validate: Validate problem files
+cli-validate: build
+	@echo "🔍 Validating problems..."
+	./$(BINARY_CLI) validate
+
+## help: Show this help message
+help:
+	@echo "AlgoRun - Available Commands:"
+	@echo ""
+	@sed -n 's/^##//p' Makefile | column -t -s ':' | sed -e 's/^/ /'
+
+# Development helpers
+dev: build run
+
+watch:
+	@echo "👀 Watching for changes..."
+	@while true; do \
+		inotifywait -r -e modify,create,delete ./cmd ./internal && \
+		make build; \
+	done

@@ -1,0 +1,26 @@
+{
+  "id": "valid-parentheses",
+  "title": "Valid Parentheses",
+  "description": "Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.\n\nAn input string is valid if:\n1. Open brackets must be closed by the same type of brackets.\n2. Open brackets must be closed in the correct order.\n3. Every close bracket has a corresponding open bracket of the same type.",
+  "constraints": "1 <= s.length <= 10^4\ns consists of parentheses only '()[]{}',",
+  "input_format": "A single string containing parentheses",
+  "output_format": "true or false",
+  "samples": [
+    {
+      "input": "()",
+      "output": "true"
+    },
+    {
+      "input": "()[]{}",
+      "output": "true"
+    },
+    {
+      "input": "(]",
+      "output": "false"
+    }
+  ],
+  "generator_config": {
+    "min_length": 1,
+    "max_length": 100
+  }
+}

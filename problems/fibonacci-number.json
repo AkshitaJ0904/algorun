@@ -1,0 +1,26 @@
+{
+  "id": "fibonacci-number",
+  "title": "Fibonacci Number",
+  "description": "The Fibonacci numbers, commonly denoted F(n) form a sequence, called the Fibonacci sequence, such that each number is the sum of the two preceding ones, starting from 0 and 1.\n\nGiven n, calculate F(n).",
+  "constraints": "0 <= n <= 30",
+  "input_format": "A single integer n",
+  "output_format": "The nth Fibonacci number",
+  "samples": [
+    {
+      "input": "2",
+      "output": "1"
+    },
+    {
+      "input": "3",
+      "output": "2"
+    },
+    {
+      "input": "4",
+      "output": "3"
+    }
+  ],
+  "generator_config": {
+    "min_n": 0,
+    "max_n": 30
+  }
+}

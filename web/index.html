@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlgoRun - Code Judge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --success: #10b981;
+            --error: #ef4444;
+            --warning: #f59e0b;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-light: #334155;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 1rem;
+            box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 0%, #e0e7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tagline {
+            color: #e0e7ff;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            max-width: 1600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 1400px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                max-width: 900px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-grid {
+                gap: 1rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--text);
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            min-height: 400px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            width: 100%;
+            font-size: 1.1rem;
+            padding: 1.25rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .result-panel {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--border);
+        }
+
+        .verdict {
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            font-size: 1.2rem;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        /* Animation for GIF entrance */
+        @keyframes popSlideDown {
+            0% {
+                transform: scale(0.2) translateY(-40px);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.15) translateY(10px);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .intro-gif {
+            animation: popSlideDown 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+
+        .verdict-accepted {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+        }
+
+        .verdict-wrong {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+        }
+
+        .verdict-error {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+        }
+
+        .verdict-tle {
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            color: white;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .metric-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.25rem;
+        }
+
+        .metric-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .test-results {
+            margin-top: 1.5rem;
+        }
+
+        .test-case {
+            background: var(--bg);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid var(--border);
+        }
+
+        .test-case.passed {
+            border-left-color: var(--success);
+        }
+
+        .test-case.failed {
+            border-left-color: var(--error);
+        }
+
+        .test-case-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .test-case-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .test-case-time {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .code-block {
+            background: var(--bg);
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            margin-top: 0.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .problem-desc {
+            background: var(--bg);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border);
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .problem-desc h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .problem-desc p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .samples {
+            margin-top: 1rem;
+        }
+
+        .sample {
+            background: var(--surface-light);
+            padding: 0.75rem;
+            border-radius: 0.375rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sample-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        /* Flower fall animation */
+@keyframes flowerRain {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.flower {
+    position: fixed;
+    top: -50px;
+    left: 0;
+    font-size: 28px;
+    pointer-events: none;
+    animation: flowerRain 2.5s linear forwards;
+    z-index: 9999;
+}
+
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 AlgoRun</h1>
+            <p class="tagline">Let Your Code Cook… or Crash.</p>
+        </header>
+        <div style="
+    margin-top: 1.2rem; 
+    display: flex; 
+    justify-content: center;
+">
+    <div style="margin-top: 1.4rem; display: flex; justify-content: center;">
+    <img 
+        src="https://media.tenor.com/FiSBMVGvBRUAAAAM/hi-hello.gif"
+        alt="Swagat Meme"
+        class="intro-gif"
+        style="
+            width: 260px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.18);
+        "
+    />
+</div>
+
+
+
+</div>
+
+<p style="
+    text-align:center;
+    margin-top: 0.8rem;
+    font-size: 1.05rem;
+    color: #e2e8f0;
+    font-weight: 500;
+">
+    Swagat hai… AlgoRun ki duniya mein, jahan ek semicolon badal do toh poora khandaan hil jaata hai!
+</p>
+
+
+        <div class="main-grid">
+            <!-- Left Panel: Problem & Code -->
+            <div>
+                <div class="card">
+                    <h2 class="card-title">📝 Problem</h2>
+                    
+                    <div class="form-group">
+                        <label>Select Problem</label>
+                        <select id="problemSelect">
+                            <option value="">Loading problems...</option>
+                        </select>
+                    </div>
+
+                    <div id="problemDescription" class="problem-desc hidden">
+                        <h3 id="problemTitle"></h3>
+                        <p id="problemDesc"></p>
+                        <div class="samples" id="problemSamples"></div>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top: 2rem;">
+                    <h2 class="card-title">💻 Your Solution</h2>
+                    
+                    <div class="form-group">
+                        <label>Language</label>
+                        <select id="languageSelect">
+                            <option value="python">Python</option>
+                            <option value="cpp">C++</option>
+                            <option value="go">Go</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Code</label>
+                        <textarea id="codeInput" placeholder="# Write your solution here..."></textarea>
+                    </div>
+
+                    <button id="submitBtn" class="btn btn-primary">
+                        <span id="btnText">Run Code</span>
+                        <span id="btnLoader" class="loading hidden"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Panel: Results or How to Use -->
+            <div>
+                <!-- How to Use Guide (shown by default) -->
+                <div id="howToUsePanel" class="result-panel">
+                    <h2 class="card-title">📖 How to Use AlgoRun</h2>
+                    
+                    <div style="padding: 1rem 0;">
+                        <h3 style="color: var(--primary); margin-bottom: 1rem;">Getting Started</h3>
+                        
+                        <div class="metric" style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 1.5rem;">1️⃣</span>
+                                <strong style="color: var(--text);">Select a Problem</strong>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-left: 2.25rem;">
+                                Choose from the problem dropdown above. Each problem includes a description, constraints, and sample test cases.
+                            </p>
+                        </div>
+
+                        <div class="metric" style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 1.5rem;">2️⃣</span>
+                                <strong style="color: var(--text);">Choose Your Language</strong>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-left: 2.25rem;">
+                                Select from Python, C++, Go, or Java. A code template will be provided for each language.
+                            </p>
+                        </div>
+
+                        <div class="metric" style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 1.5rem;">3️⃣</span>
+                                <strong style="color: var(--text);">Write Your Solution</strong>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-left: 2.25rem;">
+                                Implement your solution in the code editor. Read from standard input and write to standard output.
+                            </p>
+                        </div>
+
+                        <div class="metric" style="margin-bottom: 1.5rem;">
+                            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+                                <span style="font-size: 1.5rem;">4️⃣</span>
+                                <strong style="color: var(--text);">Run Your Code</strong>
+                            </div>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-left: 2.25rem;">
+                                Click "Run Code" to test your solution against multiple test cases including edge cases and random inputs.
+                            </p>
+                        </div>
+
+                        <div style="background: var(--surface-light); padding: 1rem; border-radius: 0.5rem; margin-top: 2rem;">
+                            <h4 style="color: var(--primary); margin-bottom: 0.75rem;">💡 Tips</h4>
+                            <ul style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-left: 1.5rem;">
+                                <li>Test with sample inputs first</li>
+                                <li>Consider edge cases (empty input, single element, etc.)</li>
+                                <li>Check time and memory constraints</li>
+                                <li>Read problem constraints carefully</li>
+                            </ul>
+                        </div>
+
+                        <div style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); padding: 1.5rem; border-radius: 0.75rem; margin-top: 2rem; text-align: center;">
+                            <div style="font-size: 2rem; margin-bottom: 0.5rem;">🚀</div>
+                            <div style="color: white; font-weight: 600; font-size: 1.1rem;">Ready to Code!</div>
+                            <div style="color: rgba(255,255,255,0.9); font-size: 0.9rem; margin-top: 0.5rem;">
+                                Select a problem above to get started
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Panel (hidden by default) -->
+                <div id="resultPanel" class="result-panel hidden">
+                    <h2 class="card-title">📊 Results</h2>
+                    
+                    <div id="verdictBox" class="verdict"></div>
+                    <div id="memeMessage" 
+                        style="margin-top: 1rem; text-align:center; font-size:1.1rem; font-weight:600; color:#e2e8f0;">
+                    </div>
+
+                    <div id="memeImage" 
+                        style="margin-top:1rem; text-align:center;">
+                    </div>
+                    <div id="memeCaption" 
+                        style="text-align:center; margin-top:10px; font-size:1rem; font-weight:600; opacity:0.9;"></div>
+
+                    <div id="memeImage"
+                        style="text-align:center; margin-top:12px;"></div>
+
+
+
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-label">Time</div>
+                            <div class="metric-value" id="timeMetric">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Memory</div>
+                            <div class="metric-value" id="memoryMetric">-</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-label">Test Cases</div>
+                            <div class="metric-value" id="testsMetric">-</div>
+                        </div>
+                    </div>
+
+                    <div class="test-results" id="testResults"></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ and Go | AlgoRun v1.0 by Akshita</p>
+        </footer>
+    </div>
+
+    <script>
+        const API_BASE = window.location.origin;
+        let currentProblem = null;
+
+        // Load problems on page load
+        async function loadProblems() {
+            try {
+                const response = await fetch(`${API_BASE}/problems`);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const problems = await response.json();
+                
+                const select = document.getElementById('problemSelect');
+                select.innerHTML = '<option value="">-- Select a problem --</option>';
+                
+                // Handle null, undefined, or empty array
+                if (!problems || !Array.isArray(problems) || problems.length === 0) {
+                    select.innerHTML = '<option value="">No problems available</option>';
+                    console.warn('No problems found. Make sure problems/*.json files exist.');
+                    return;
+                }
+                
+                problems.forEach(problem => {
+                    const option = document.createElement('option');
+                    option.value = problem.id;
+                    option.textContent = problem.title;
+                    select.appendChild(option);
+                });
+                
+                console.log(`✅ Loaded ${problems.length} problem(s)`);
+            } catch (error) {
+                console.error('Failed to load problems:', error);
+                document.getElementById('problemSelect').innerHTML = 
+                    '<option value="">⚠️ Failed to load problems</option>';
+            }
+        }
+
+        // Load problem details
+        async function loadProblemDetails(problemId) {
+            try {
+                const response = await fetch(`${API_BASE}/problems/${problemId}`);
+                currentProblem = await response.json();
+                
+                document.getElementById('problemTitle').textContent = currentProblem.title;
+                document.getElementById('problemDesc').textContent = currentProblem.description;
+                
+                // Show samples
+                const samplesDiv = document.getElementById('problemSamples');
+                samplesDiv.innerHTML = '<h4 style="margin-top: 1rem; margin-bottom: 0.5rem;">Examples:</h4>';
+                
+                currentProblem.samples.forEach((sample, i) => {
+                    samplesDiv.innerHTML += `
+                        <div class="sample">
+                            <div class="sample-title">Example ${i + 1}</div>
+                            <div style="font-size: 0.85rem;">
+                                <strong>Input:</strong><br>
+                                <code>${sample.input.replace(/\n/g, '<br>')}</code><br><br>
+                                <strong>Output:</strong><br>
+                                <code>${sample.output.replace(/\n/g, '<br>')}</code>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('problemDescription').classList.remove('hidden');
+                
+                // Load template code
+                loadTemplate(problemId, document.getElementById('languageSelect').value);
+            } catch (error) {
+                console.error('Failed to load problem details:', error);
+            }
+        }
+
+        // Load code template
+        function loadTemplate(problemId, language) {
+            const templates = {
+                'two-sum': {
+                    python: `def two_sum(nums, target):
+    """
+    :type nums: List[int]
+    :type target: int
+    :rtype: List[int]
+    """
+    # Your code here
+    pass
+
+# Read input
+import json
+nums = json.loads(input().strip())
+target = int(input().strip())
+
+# Call function and print result
+result = two_sum(nums, target)
+print(json.dumps(result))`,
+                    cpp: `#include <iostream>
+#include <vector>
+#include <sstream>
+using namespace std;
+
+vector<int> twoSum(vector<int>& nums, int target) {
+    // Your code here
+    return {};
+}
+
+int main() {
+    // Read input
+    string line;
+    getline(cin, line);
+    
+    // Parse array
+    vector<int> nums;
+    stringstream ss(line.substr(1, line.size()-2));
+    string num;
+    while(getline(ss, num, ',')) {
+        nums.push_back(stoi(num));
+    }
+    
+    // Read target
+    int target;
+    cin >> target;
+    
+    // Call function
+    vector<int> result = twoSum(nums, target);
+    
+    // Print result
+    cout << "[" << result[0] << "," << result[1] << "]" << endl;
+    
+    return 0;
+}`,
+                    go: `package main
+
+import (
+    "encoding/json"
+    "fmt"
+    "bufio"
+    "os"
+    "strconv"
+    "strings"
+)
+
+func twoSum(nums []int, target int) []int {
+    // Your code here
+    return []int{}
+}
+
+func main() {
+    scanner := bufio.NewScanner(os.Stdin)
+    
+    // Read array
+    scanner.Scan()
+    var nums []int
+    json.Unmarshal([]byte(scanner.Text()), &nums)
+    
+    // Read target
+    scanner.Scan()
+    target, _ := strconv.Atoi(strings.TrimSpace(scanner.Text()))
+    
+    // Call function
+    result := twoSum(nums, target)
+    
+    // Print result
+    output, _ := json.Marshal(result)
+    fmt.Println(string(output))
+}`,
+                    java: `import java.util.*;
+import java.util.stream.*;
+
+public class Solution {
+    public static int[] twoSum(int[] nums, int target) {
+        // Your code here
+        return new int[]{};
+    }
+    
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        // Read array
+        String line = sc.nextLine();
+        String[] parts = line.substring(1, line.length()-1).split(",");
+        int[] nums = Arrays.stream(parts)
+            .mapToInt(Integer::parseInt)
+            .toArray();
+        
+        // Read target
+        int target = sc.nextInt();
+        
+        // Call function
+        int[] result = twoSum(nums, target);
+        
+        // Print result
+        System.out.println(Arrays.toString(result).replace(" ", ""));
+    }
+}`
+                }
+            };
+            
+            if (templates[problemId] && templates[problemId][language]) {
+                document.getElementById('codeInput').value = templates[problemId][language];
+            }
+        }
+
+        // Submit code
+        async function submitCode() {
+            const problemId = document.getElementById('problemSelect').value;
+            const language = document.getElementById('languageSelect').value;
+            const code = document.getElementById('codeInput').value;
+
+            if (!problemId) {
+                alert('Please select a problem');
+                return;
+            }
+
+            if (!code.trim()) {
+                alert('Please write some code');
+                return;
+            }
+
+            // Show loading state
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('btnText').classList.add('hidden');
+            document.getElementById('btnLoader').classList.remove('hidden');
+
+            try {
+                const response = await fetch(`${API_BASE}/submit`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        language,
+                        code,
+                        problemId
+                    })
+                });
+
+                const result = await response.json();
+                displayResults(result);
+            } catch (error) {
+                console.error('Submission failed:', error);
+                alert('Submission failed. Please try again.');
+            } finally {
+                // Reset button
+                document.getElementById('submitBtn').disabled = false;
+                document.getElementById('btnText').classList.remove('hidden');
+                document.getElementById('btnLoader').classList.add('hidden');
+            }
+        }
+        // Meme verdict messages 😭🔥
+const verdictMessages = {
+    "ACCEPTED": [
+        "chef’s kiss 🤌🔥 your code actually cooked.",
+        "Your code walks in like: ‘I don’t miss.’",
+        "Compiler is smiling. I’m smiling. Everyone is smiling 😭✨",
+        "Peak coding behavior 🧠💅.",
+        "Your code feared NOTHING and passed everything 😤🔥"
+    ],
+    "WRONG_ANSWER": [
+        "Your code was confident AND wrong 😭💀.",
+        "Bro solved a different question 💀✨.",
+        "Logic left the chat. Testcases said ‘nah’ 😭.",
+        "Almost there… but also absolutely not there 😭📉.",
+        "Your code started freestyling again 💀😂."
+    ],
+    "TIME_LIMIT_EXCEEDED": [
+        "Your code slow af 💀 even my grandma is faster.",
+        "TLE — your logic took a nap mid-execution 😴.",
+        "Bro used O(N⁴) for no reason 😭.",
+        "Your code started loading… and never came back 🌚.",
+        "Testcases were done. Your code wasn’t 😭🔥."
+    ],
+    "RUNTIME_ERROR": [
+        "Your code tripped on its own shoelaces 💀.",
+        "It ran. It saw. It died.",
+        "Your input betrayed you 😔💀.",
+        "Congratulations, you discovered a new species of error 🧪💥.",
+        "Segmentation fault? More like mental fault 💀."
+    ],
+    "COMPILE_ERROR": [
+        "Compiler: ‘I can’t read this, boss.’ 💀✨",
+        "You and semicolons need couples therapy 😭.",
+        "Your code didn’t even make it to battle 💀.",
+        "This isn’t code… this is abstract art 😭.",
+        "Compiler refusing service. Fix syntax 😔🔧."
+    ]
+};
+
+// Random verdict message picker
+function randomMessage(verdict) {
+    const list = verdictMessages[verdict] || [];
+    return list.length ? list[Math.floor(Math.random() * list.length)] : "";
+}
+
+        const memeReactions = {
+    "ACCEPTED": [
+        {
+            text: "Bhaisahab… code ne toh bilkul kadak performance diya 🔥👑",
+            img: "https://i.pinimg.com/736x/ef/62/80/ef6280e68e11f8838fd8f845e233adf4.jpg" // Albert Einstein thug life
+        },
+        {
+            text: "Aaj toh tumhari coding chakki pees gayi, OP 🧠🔥",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQgr4cw8p5jcm3EwvCoiR_4M61pgiR4N_kEWA&s" // Akshay Kumar proud meme
+        },
+        {
+        text: "Result aaya: FULL GREEN. Me: ‘Mere shampy ka code hai!’ 💅",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrQJTGx5MZ85Ql8xAz5EMVXm5xVyZzCufRkw&s"
+    }
+
+        
+    ],
+    "WRONG_ANSWER": [
+        {
+            text: "Babumoshai… sawaal kuch aur tha, jawab kuch aur 😭💀",
+            img: "https://static.toiimg.com/photo/34967827.cms?imgsize=132449" // Babu Rao confused
+        },
+        {
+            text: "Arre bhai, logic toh left me mud gaya… testcase right mein tha 💀😂",
+            img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ18lVbxxVm-phg-QI8Z42pNp3VazDFgWUu9Q&s" // Hera Pheri disappointment
+        }
+    ],
+    "RUNTIME_ERROR": [
+        {
+            text: "Logic toh gym jaane gaya tha… wapas hi nahi aaya 😭🔥",
+            img: "https://i.imgflip.com/6g5xo1.png" // Akshay Kumar disappointed
+        },
+        {
+            text: "Code ne socha ‘main chalta hoon’ aur phussss… 💥😂",
+            img: "https://i.pinimg.com/736x/22/16/fc/2216fc85e5cc76b7608cfd51a9af5dee.jpg" // Munna Bhaiya meme
+        },
+        {
+        text: "Waah Shampy, code phat gaya runtime pe 💀",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZ2kTUyfcK1dpOmX-dkKHFra7dHP7_Qs_1hA&s"
+    },
+    ],
+    "TIME_LIMIT_EXCEEDED": [
+        {
+            text: "Code: ‘Main kar raha hoon!’ CPU: ‘Kitna time lega bhai?’ 😭⏱️",
+            img: "https://media.tenor.com/Xmnuz0BO6kMAAAAM/dumb-empty-brain.gif" // Big brain slow meme
+        }
+    ],
+    "COMPILE_ERROR": [
+        {
+            text: "Compiler: ‘Yeh kya likh diya bhai tumne?’ 💀😂",
+            img: "https://feeds.abplive.com/onecms/images/uploaded-images/2022/09/21/f0f8a7f807b2fc34c9455e27b8ae16751663745766909524_original.jpg" // Gajodhar Bhaiya meme
+        }
+    ]
+};
+
+function pickMeme(verdict) {
+    const arr = memeReactions[verdict] || [];
+    return arr.length ? arr[Math.floor(Math.random() * arr.length)] : null;
+}
+
+        // Display results
+        function displayResults(result) {
+            // Hide how-to-use panel and show results
+            document.getElementById('howToUsePanel').classList.add('hidden');
+            document.getElementById('resultPanel').classList.remove('hidden');
+            
+            // Verdict
+            const verdictBox = document.getElementById('verdictBox');
+            const verdictIcons = {
+                'ACCEPTED': '✅',
+                'WRONG_ANSWER': '❌',
+                'TIME_LIMIT_EXCEEDED': '⏱️',
+                'RUNTIME_ERROR': '💥',
+                'COMPILE_ERROR': '🔧'
+            };
+            
+            const verdictClasses = {
+                'ACCEPTED': 'verdict-accepted',
+                'WRONG_ANSWER': 'verdict-wrong',
+                'TIME_LIMIT_EXCEEDED': 'verdict-tle',
+                'RUNTIME_ERROR': 'verdict-error',
+                'COMPILE_ERROR': 'verdict-error'
+            };
+            
+            verdictBox.className = `verdict ${verdictClasses[result.verdict] || 'verdict-error'}`;
+            const msg = randomMessage(result.verdict);
+            verdictBox.innerHTML = `
+                <div style="font-size: 1.4rem; font-weight: 700;">
+                    ${verdictIcons[result.verdict]} ${result.verdict.replace(/_/g, ' ')}
+                </div>
+                <div style="font-size: 0.95rem; margin-top: 6px; opacity: .9;">
+                    ${msg}
+                </div>
+            `;
+            // Pick meme (text + image)
+            const meme = pickMeme(result.verdict);
+
+            if (meme) {
+                document.getElementById("memeCaption").textContent = meme.text;
+                document.getElementById("memeImage").innerHTML = `
+                    <img src="${meme.img}" 
+                        alt="meme"
+                        style="max-width:260px; border-radius:12px; margin-top:6px;">
+                `;
+            } else {
+                document.getElementById("memeCaption").textContent = "";
+                document.getElementById("memeImage").innerHTML = "";
+            }
+
+
+            // Metrics
+            document.getElementById('timeMetric').textContent = `${result.time_taken_ms}ms`;
+            document.getElementById('memoryMetric').textContent = `${Math.round(result.memory_used_kb / 1024)}MB`;
+            document.getElementById('testsMetric').textContent = `${result.testcases_passed}/${result.total_testcases}`;
+            
+            // Test cases
+            const testResults = document.getElementById('testResults');
+            testResults.innerHTML = '<h3 style="margin-bottom: 1rem;">Test Cases</h3>';
+            
+            if (result.details && result.details.length > 0) {
+                result.details.slice(0, 5).forEach((test, i) => {
+                    testResults.innerHTML += `
+                        <div class="test-case ${test.passed ? 'passed' : 'failed'}">
+                            <div class="test-case-header">
+                                <div class="test-case-title">
+                                    ${test.passed ? '✅' : '❌'} Test Case ${i + 1}
+                                </div>
+                                <div class="test-case-time">${test.time_taken_ms}ms</div>
+                            </div>
+                            ${!test.passed ? `
+                                <div style="margin-top: 0.5rem; font-size: 0.85rem;">
+                                    <strong style="color: var(--text-muted);">Expected:</strong>
+                                    <div class="code-block">${test.expected}</div>
+                                    <strong style="color: var(--text-muted); display: block; margin-top: 0.5rem;">Got:</strong>
+                                    <div class="code-block">${test.actual || '(empty)'}</div>
+                                    ${test.error ? `<div style="color: var(--error); margin-top: 0.5rem;">${test.error}</div>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                });
+            }
+            
+            // Scroll to results
+            document.getElementById('resultPanel').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Event listeners
+        document.getElementById('problemSelect').addEventListener('change', (e) => {
+            if (e.target.value) {
+                loadProblemDetails(e.target.value);
+            } else {
+                document.getElementById('problemDescription').classList.add('hidden');
+            }
+        });
+
+        document.getElementById('languageSelect').addEventListener('change', (e) => {
+            const problemId = document.getElementById('problemSelect').value;
+            if (problemId) {
+                loadTemplate(problemId, e.target.value);
+            }
+        });
+
+        document.getElementById('submitBtn').addEventListener('click', submitCode);
+
+        // Initialize
+        loadProblems();
+    </script>
+</body>
+</html>

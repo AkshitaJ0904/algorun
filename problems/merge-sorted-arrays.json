@@ -1,0 +1,28 @@
+{
+  "id": "merge-sorted-arrays",
+  "title": "Merge Two Sorted Arrays",
+  "description": "You are given two integer arrays nums1 and nums2, sorted in non-decreasing order.\n\nMerge nums1 and nums2 into a single array sorted in non-decreasing order.\n\nReturn the merged array.",
+  "constraints": "0 <= nums1.length, nums2.length <= 200\n-10^9 <= nums1[i], nums2[i] <= 10^9",
+  "input_format": "Two lines:\nFirst line: array nums1 in format [num1,num2,...]\nSecond line: array nums2 in format [num1,num2,...]",
+  "output_format": "A single array containing all elements sorted",
+  "samples": [
+    {
+      "input": "[1,2,3]\n[2,5,6]",
+      "output": "[1,2,2,3,5,6]"
+    },
+    {
+      "input": "[1]\n[]",
+      "output": "[1]"
+    },
+    {
+      "input": "[]\n[1]",
+      "output": "[1]"
+    }
+  ],
+  "generator_config": {
+    "min_n": 0,
+    "max_n": 50,
+    "min_value": -1000,
+    "max_value": 1000
+  }
+}

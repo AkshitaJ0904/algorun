@@ -1,0 +1,27 @@
+{
+  "id": "reverse-string",
+  "title": "Reverse String",
+  "description": "Write a function that reverses a string. The input string is given as an array of characters.\n\nYou must do this by modifying the input array in-place with O(1) extra memory.\n\nNote: For simplicity in this implementation, we accept and return strings directly.",
+  "constraints": "1 <= s.length <= 10^5\ns[i] is a printable ascii character.",
+  "input_format": "A single line containing the string to reverse.",
+  "output_format": "The reversed string on a single line.",
+  "samples": [
+    {
+      "input": "hello",
+      "output": "olleh"
+    },
+    {
+      "input": "Hannah",
+      "output": "hannaH"
+    },
+    {
+      "input": "racecar",
+      "output": "racecar"
+    }
+  ],
+  "generator_config": {
+    "min_length": 1,
+    "max_length": 1000,
+    "charset": "alphanumeric"
+  }
+}
