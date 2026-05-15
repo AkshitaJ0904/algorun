@@ -118,51 +118,6 @@ Render, Docker Compose, VPS — everything supported.
 5. Output is validated against the problem’s expected results
 6. Response sent back → displayed instantly
 
----
-
-# 📁 **Recommended Screenshots to Add to Your GitHub README**
-
-### 📸 **1. Home / Problem List Page**
-
-Place after “Features” section
-**Screenshot should show:**
-
-* list of problems
-* clean UI
-* consistency
-
-### 📸 **2. Problem Viewer Page**
-
-Place after “Add Problems Easily”
-**Screenshot should show:**
-
-* title
-* description
-* constraints
-* test cases
-
-### 📸 **3. Code Editor + Submit Button**
-
-Place under “How AlgoRun Works”
-**Screenshot shows:**
-
-* editor area
-* run/submit buttons
-* language selector
-
-### 📸 **4. Judge Output Panel**
-
-Place under “Features: Instant Feedback”
-**Screenshot shows:**
-
-* input
-* output
-* expected output
-* success / failure color coding
-
-### 📸 **5. Folder Structure Overview**
-
-Optional but adds professionalism.
 
 ---
 
